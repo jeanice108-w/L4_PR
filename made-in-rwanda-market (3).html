@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Made in Rwanda Market – Quality You Can Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c38;
+    --green-light: #2d8a55;
+    --green-pale: #e8f5ef;
+    --gold: #c8961a;
+    --gold-light: #f0c040;
+    --gold-pale: #fdf6e3;
+    --terracotta: #c2522a;
+    --terracotta-light: #e8704d;
+    --cream: #faf7f2;
+    --dark: #1a1a1a;
+    --text: #2c2c2c;
+    --text-muted: #6b6b6b;
+    --white: #ffffff;
+    --border: #e5e0d8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── LANG SWITCHER ─── */
+  .lang-bar {
+    background: var(--green);
+    color: rgba(255,255,255,0.8);
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 8px 20px;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .lang-bar span { color: var(--gold-light); font-weight: 600; }
+  .lang-options { display: flex; gap: 16px; }
+  .lang-options button {
+    background: none; border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8); font-size: 0.75rem;
+    padding: 3px 10px; border-radius: 20px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-options button.active,
+  .lang-options button:hover {
+    background: var(--gold); border-color: var(--gold); color: var(--dark);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(250,247,242,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .logo-text { line-height: 1.1; }
+  .logo-text .top { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--green); }
+  .logo-text .bottom { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500;
+    position: relative; padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 2px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-search {
+    display: flex; align-items: center;
+    background: #f0ede7; border: 1px solid var(--border);
+    border-radius: 24px; padding: 8px 16px; gap: 8px;
+    transition: all 0.2s;
+  }
+  .nav-search:focus-within { border-color: var(--green); background: white; box-shadow: 0 0 0 3px rgba(26,92,56,0.1); }
+  .nav-search input { border: none; background: none; font-size: 0.85rem; width: 160px; outline: none; color: var(--text); }
+  .nav-search input::placeholder { color: var(--text-muted); }
+  .btn-nav {
+    padding: 9px 20px; border-radius: 24px; font-size: 0.85rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s; border: none;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline { background: none; border: 1.5px solid var(--green); color: var(--green); }
+  .btn-outline:hover { background: var(--green); color: white; }
+  .btn-primary { background: var(--green); color: white; }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,92,56,0.3); }
+  .cart-btn {
+    position: relative; background: var(--gold-pale); border: 1.5px solid var(--gold);
+    border-radius: 50%; width: 40px; height: 40px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: all 0.2s;
+  }
+  .cart-btn:hover { background: var(--gold); }
+  .cart-count {
+    position: absolute; top: -5px; right: -5px;
+    background: var(--terracotta); color: white; font-size: 0.65rem;
+    font-weight: 700; border-radius: 50%; width: 18px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 88vh;
+    background:
+      linear-gradient(160deg, rgba(26,92,56,0.88) 0%, rgba(26,92,56,0.6) 50%, rgba(200,150,26,0.4) 100%),
+      url('https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=1600&q=85') center/cover no-repeat;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 80px 60px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white; font-size: 0.8rem; font-weight: 600;
+    padding: 8px 16px; border-radius: 30px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge .flag { font-size: 1.1rem; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    color: white; line-height: 1.1;
+    font-weight: 900; margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero p {
+    font-size: 1.15rem; color: rgba(255,255,255,0.88);
+    max-width: 560px; line-height: 1.7; margin-bottom: 40px;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-hero-primary {
+    padding: 16px 36px; background: var(--gold); color: var(--dark);
+    border: none; border-radius: 50px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-hero-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,150,26,0.4); }
+  .btn-hero-outline {
+    padding: 16px 36px; background: transparent; color: white;
+    border: 2px solid rgba(255,255,255,0.6); border-radius: 50px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s; text-decoration: none;
+  }
+  .btn-hero-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+  .hero-stats {
+    position: absolute; bottom: 40px; right: 60px;
+    display: flex; gap: 40px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--gold-light); line-height: 1; }
+  .stat .label { font-size: 0.75rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+  /* ─── MARQUEE ─── */
+  .marquee-bar {
+    background: var(--gold); padding: 14px 0;
+    overflow: hidden; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 60px;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.85rem; font-weight: 700; color: var(--dark);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .marquee-item::before { content: '✦'; color: var(--green); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 90px 60px; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--dark); line-height: 1.2;
+    font-weight: 700;
+  }
+  .section-title em { color: var(--green); font-style: italic; }
+  .section-sub { color: var(--text-muted); font-size: 1rem; margin-top: 12px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+  /* ─── CATEGORIES ─── */
+  .categories { background: white; }
+  .cat-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px;
+  }
+  .cat-card {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 20px 12px; border-radius: 16px;
+    background: var(--cream); border: 1.5px solid var(--border);
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+  }
+  .cat-card:hover { border-color: var(--green); background: var(--green-pale); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,92,56,0.12); }
+  .cat-card.active { border-color: var(--green); background: var(--green); }
+  .cat-card.active .cat-icon { background: rgba(255,255,255,0.2); }
+  .cat-card.active .cat-name { color: white; }
+  .cat-icon { font-size: 1.8rem; width: 54px; height: 54px; background: white; border-radius: 14px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .cat-name { font-size: 0.78rem; font-weight: 600; color: var(--text); text-align: center; }
+
+  /* ─── PRODUCTS ─── */
+  .products { background: var(--cream); }
+  .products-filter {
+    display: flex; gap: 10px; margin-bottom: 40px;
+    justify-content: center; flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 8px 20px; border-radius: 24px; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; border: 1.5px solid var(--border);
+    background: white; color: var(--text);
+  }
+  .filter-btn:hover, .filter-btn.active { background: var(--green); color: white; border-color: var(--green); }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .product-card {
+    background: white; border-radius: 20px;
+    overflow: hidden; border: 1px solid var(--border);
+    transition: all 0.3s; cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-color: transparent; }
+  .product-img {
+    height: 220px; overflow: hidden; position: relative;
+    background: linear-gradient(135deg, #f0ede7, #e5e0d8);
+  }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .product-card:hover .product-img img { transform: scale(1.06); }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--green); color: white;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 10px; border-radius: 20px;
+  }
+  .product-badge.gold { background: var(--gold); color: var(--dark); }
+  .product-badge.terracotta { background: var(--terracotta); }
+  .product-wishlist {
+    position: absolute; top: 12px; right: 12px;
+    width: 34px; height: 34px; background: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    border: none;
+  }
+  .product-wishlist:hover { background: var(--terracotta); }
+  .product-info { padding: 18px; }
+  .product-category { font-size: 0.72rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+  .product-seller { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+  .product-seller span { color: var(--green); font-weight: 600; }
+  .product-stars { display: flex; align-items: center; gap: 4px; margin-bottom: 12px; }
+  .stars { color: var(--gold); font-size: 0.85rem; }
+  .review-count { font-size: 0.75rem; color: var(--text-muted); }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price .amount { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--green); }
+  .product-price .currency { font-size: 0.8rem; color: var(--text-muted); }
+  .product-price .original { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; margin-left: 6px; }
+  .add-to-cart {
+    width: 38px; height: 38px; background: var(--green); border: none;
+    border-radius: 50%; color: white; font-size: 1.1rem; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .add-to-cart:hover { background: var(--green-light); transform: scale(1.1); }
+
+  .view-all-wrap { text-align: center; margin-top: 50px; }
+  .btn-view-all {
+    padding: 14px 40px; background: none; border: 2px solid var(--green);
+    color: var(--green); border-radius: 50px; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .btn-view-all:hover { background: var(--green); color: white; }
+
+  /* ─── WHY RWANDA ─── */
+  .why-rwanda {
+    background: linear-gradient(135deg, var(--green) 0%, #0f3d24 100%);
+    position: relative; overflow: hidden;
+  }
+  .why-rwanda::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,150,26,0.15) 0%, transparent 70%);
+  }
+  .why-rwanda .section-title { color: white; }
+  .why-rwanda .section-tag { color: var(--gold-light); }
+  .why-rwanda .section-sub { color: rgba(255,255,255,0.7); }
+
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .why-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 36px 28px;
+    transition: all 0.3s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .why-icon { font-size: 2.4rem; margin-bottom: 20px; }
+  .why-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: white; margin-bottom: 12px; }
+  .why-card p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+
+  /* ─── FEATURED SELLERS ─── */
+  .sellers { background: white; }
+  .sellers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .seller-card {
+    border: 1.5px solid var(--border); border-radius: 20px;
+    padding: 30px; transition: all 0.3s; position: relative;
+    overflow: hidden;
+  }
+  .seller-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: linear-gradient(90deg, var(--green), var(--gold));
+    transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+  }
+  .seller-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: transparent; }
+  .seller-card:hover::before { transform: scaleX(1); }
+  .seller-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 3px solid var(--green-pale); }
+  .seller-verified { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--green); font-weight: 700; background: var(--green-pale); padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .seller-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+  .seller-location { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px; }
+  .seller-products-count { font-size: 0.82rem; color: var(--text-muted); }
+  .seller-products-count strong { color: var(--green); }
+  .seller-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .seller-tag { font-size: 0.72rem; background: var(--cream); border: 1px solid var(--border); border-radius: 20px; padding: 4px 10px; color: var(--text-muted); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--gold-pale); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testimonial-card {
+    background: white; border-radius: 20px; padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    position: relative;
+  }
+  .testimonial-card::before { content: '"'; position: absolute; top: 20px; right: 24px; font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--gold-pale); line-height: 1; }
+  .testimonial-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; }
+  .testimonial-text { font-size: 0.92rem; line-height: 1.75; color: var(--text); margin-bottom: 20px; font-style: italic; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .author-name { font-weight: 700; font-size: 0.9rem; color: var(--dark); }
+  .author-country { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* ─── PEOPLE GALLERY ─── */
+  .people-section { background: var(--cream); }
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .people-grid .pg-item { border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; }
+  .people-grid .pg-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+  .people-grid .pg-item:hover img { transform: scale(1.07); }
+  .people-grid .pg-item .pg-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,92,56,0.82));
+    color: white; padding: 18px 16px 14px;
+    font-size: 0.82rem; font-weight: 600;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .people-grid .pg-item:hover .pg-label { opacity: 1; }
+  /* Grid layout positions */
+  .pg-1 { grid-column: 1/5; grid-row: 1/2; }
+  .pg-2 { grid-column: 5/8; grid-row: 1/2; }
+  .pg-3 { grid-column: 8/13; grid-row: 1/3; }
+  .pg-4 { grid-column: 1/4; grid-row: 2/3; }
+  .pg-5 { grid-column: 4/8; grid-row: 2/3; }
+  @media (max-width: 900px) {
+    .people-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .pg-1,.pg-2,.pg-3,.pg-4,.pg-5 { grid-column: auto; grid-row: auto; height: 200px; }
+  }
+  @media (max-width: 600px) {
+    .people-grid { grid-template-columns: 1fr; }
+    .pg-1,.pg-2,.pg-3,.pg-4,.pg-5 { height: 220px; }
+  }
+  .artisan-stories { display:grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 50px; }
+  @media (max-width: 900px) { .artisan-stories { grid-template-columns: 1fr; } }
+
+  /* ─── ABOUT BANNER ─── */
+  .about-banner {
+    background:
+      linear-gradient(90deg, rgba(250,247,242,0.98) 40%, transparent 70%),
+      url('https://images.unsplash.com/photo-1559628376-f3fe5f782a2e?w=1200&q=80') right/cover no-repeat;
+    min-height: 500px; display: flex; align-items: center;
+  }
+  .about-content { max-width: 540px; }
+  .about-content h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--dark); margin-bottom: 20px; line-height: 1.2; }
+  .about-content h2 em { color: var(--green); font-style: italic; }
+  .about-content p { color: var(--text-muted); line-height: 1.8; margin-bottom: 24px; font-size: 0.95rem; }
+  .about-flags { display: flex; gap: 20px; margin-bottom: 32px; }
+  .about-flag-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .flag-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .flag-dot.g { background: var(--green); }
+  .flag-dot.y { background: var(--gold); }
+  .flag-dot.b { background: #20a0d0; }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    background: var(--green);
+    text-align: center; padding: 70px 60px;
+  }
+  .newsletter h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: white; margin-bottom: 12px; }
+  .newsletter p { color: rgba(255,255,255,0.75); margin-bottom: 36px; font-size: 1rem; }
+  .newsletter-form { display: flex; gap: 12px; max-width: 500px; margin: 0 auto; }
+  .newsletter-form input {
+    flex: 1; padding: 14px 20px; border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1);
+    color: white; font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+  .newsletter-form input:focus { border-color: var(--gold); }
+  .newsletter-form button {
+    padding: 14px 28px; background: var(--gold); color: var(--dark);
+    border: none; border-radius: 50px; font-weight: 700; cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .newsletter-form button:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.7);
+    padding: 60px 60px 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+  .footer-brand .logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .footer-brand .logo-box { width: 40px; height: 40px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .footer-brand .brand-name { font-family: 'Playfair Display', serif; color: white; font-size: 1.1rem; font-weight: 700; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .social-link:hover { border-color: var(--gold); background: rgba(200,150,26,0.15); }
+  .footer-col h4 { color: white; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; }
+  .footer-bottom .made { display: flex; align-items: center; gap: 8px; }
+  .rwf-flag { display: inline-flex; gap: 2px; }
+  .flag-stripe { width: 16px; height: 10px; }
+  .payment-icons { display: flex; gap: 12px; align-items: center; }
+  .payment-icon { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 5px 12px; font-size: 0.75rem; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+  /* ─── AUTH MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px); z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: white; border-radius: 24px; width: 440px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 40px; position: relative;
+    transform: translateY(20px); transition: transform 0.3s;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.2);
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: #f0ede7; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .modal-close:hover { background: var(--terracotta); color: white; }
+  .modal-logo { text-align: center; margin-bottom: 28px; }
+  .modal-logo .m-icon { width: 56px; height: 56px; background: linear-gradient(135deg, var(--green), var(--green-light)); border-radius: 16px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--dark); text-align: center; margin-bottom: 6px; }
+  .modal-sub { text-align: center; color: var(--text-muted); font-size: 0.88rem; margin-bottom: 28px; }
+  .role-toggle { display: flex; background: var(--cream); border-radius: 12px; padding: 4px; margin-bottom: 24px; }
+  .role-btn { flex: 1; padding: 10px; border: none; background: none; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); transition: all 0.2s; }
+  .role-btn.active { background: white; color: var(--green); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    font-size: 0.9rem; color: var(--text); outline: none;
+    transition: border-color 0.2s; background: white;
+    font-family: inherit;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(26,92,56,0.1); }
+  .btn-auth {
+    width: 100%; padding: 14px; background: var(--green); color: white;
+    border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; margin-top: 8px;
+  }
+  .btn-auth:hover { background: var(--green-light); }
+  .modal-switch { text-align: center; margin-top: 20px; font-size: 0.88rem; color: var(--text-muted); }
+  .modal-switch a { color: var(--green); font-weight: 600; cursor: pointer; }
+
+  /* ─── CART PANEL ─── */
+  .cart-panel {
+    position: fixed; right: 0; top: 0; bottom: 0; width: 380px;
+    background: white; z-index: 9998; transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -10px 0 50px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
+  }
+  .cart-panel.open { transform: translateX(0); }
+  .cart-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .cart-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .cart-close { background: var(--cream); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .cart-item-img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--cream); }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; color: var(--dark); margin-bottom: 4px; }
+  .cart-item-price { color: var(--green); font-weight: 700; font-size: 0.9rem; }
+  .cart-item-remove { color: var(--text-muted); font-size: 0.8rem; cursor: pointer; margin-top: 6px; }
+  .cart-footer { padding: 20px; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 16px; }
+  .btn-checkout { width: 100%; padding: 14px; background: var(--gold); color: var(--dark); border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn-checkout:hover { background: var(--gold-light); }
+  .empty-cart { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-cart .icon { font-size: 3rem; margin-bottom: 12px; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--dark); color: white; padding: 14px 24px; border-radius: 50px;
+    font-size: 0.9rem; font-weight: 500; z-index: 99999;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast .t-icon { font-size: 1.1rem; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .cat-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { padding: 60px 24px; min-height: 70vh; }
+    .hero-stats { display: none; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .sellers-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cat-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .products-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .sellers-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+    .lang-bar { flex-direction: column; gap: 8px; }
+    .cart-panel { width: 100%; }
+    .modal { width: 95%; padding: 28px 20px; }
+  }
+
+  /* ─── PRODUCT DETAIL MODAL ─── */
+  .detail-modal { width: 720px; max-width: 95vw; padding: 0; overflow: hidden; border-radius: 24px; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .detail-img-side { background: var(--cream); min-height: 400px; position: relative; overflow: hidden; }
+  .detail-img-side img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-info-side { padding: 36px; overflow-y: auto; max-height: 90vh; }
+  .detail-cat { font-size: 0.75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+  .detail-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+  .detail-price { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--green); margin-bottom: 16px; }
+  .detail-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; }
+  .qty-picker { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .qty-btn { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border); background: none; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .qty-btn:hover { border-color: var(--green); color: var(--green); }
+  .qty-val { font-size: 1.1rem; font-weight: 700; min-width: 32px; text-align: center; }
+  .btn-add-full { width: 100%; padding: 14px; background: var(--green); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-add-full:hover { background: var(--green-light); }
+
+  @media (max-width: 700px) {
+    .detail-grid { grid-template-columns: 1fr; }
+    .detail-img-side { min-height: 250px; }
+  }
+
+  /* ─── HAMBURGER ─── */
+  .hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--text); }
+  @media (max-width: 900px) { .hamburger { display: flex; } }
+
+  /* Subtle scroll animations stagger for product grid */
+  .product-card:nth-child(1) { transition-delay: 0s; }
+  .product-card:nth-child(2) { transition-delay: 0.05s; }
+  .product-card:nth-child(3) { transition-delay: 0.1s; }
+  .product-card:nth-child(4) { transition-delay: 0.15s; }
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span>🇷🇼 Proudly Made in Rwanda – Umwitozo w'Igihugu</span>
+  <div class="lang-options">
+    <button class="active" onclick="setLang('en')">English</button>
+    <button onclick="setLang('fr')">Français</button>
+    <button onclick="setLang('rw')">Kinyarwanda</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      <div class="top">Made in Rwanda</div>
+      <div class="bottom">Market</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#sellers">Sellers</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Search products…" id="mainSearch" oninput="handleSearch(this.value)">
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <a href="#" class="btn-nav btn-outline" onclick="openModal('login')">Log In</a>
+    <a href="#" class="btn-nav btn-primary" onclick="openModal('register')">Sign Up</a>
+    <button class="hamburger" onclick="toggleMobileMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-badge">
+      <span class="flag">🇷🇼</span>
+      <span>100% Authentic Rwandan Products</span>
+    </div>
+    <h1 id="heroTitle">Proudly <em>Made in Rwanda</em><br>— Quality You Can Trust</h1>
+    <p id="heroSubtitle">Support local artisans and discover premium Rwandan coffee, tea, honey, handwoven baskets, contemporary fashion, natural beauty products, and more — all 100% Made in Rwanda.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-hero-primary">🛍️ Shop Now</a>
+      <a href="#about" class="btn-hero-outline">Discover Our Story</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="num">500+</div><div class="label">Products</div></div>
+    <div class="stat"><div class="num">120+</div><div class="label">Sellers</div></div>
+    <div class="stat"><div class="num">8K+</div><div class="label">Happy Buyers</div></div>
+    <div class="stat"><div class="num">30+</div><div class="label">Countries</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Premium Rwandan Coffee</span>
+    <span class="marquee-item">Handwoven Agaseke Baskets</span>
+    <span class="marquee-item">Akabanga Chili Oil</span>
+    <span class="marquee-item">Organic Rwanda Tea</span>
+    <span class="marquee-item">Contemporary Fashion</span>
+    <span class="marquee-item">Natural Beauty Products</span>
+    <span class="marquee-item">Imigongo Art</span>
+    <span class="marquee-item">Passion Fruit Juice</span>
+    <span class="marquee-item">Handmade Jewelry</span>
+    <span class="marquee-item">Agricultural Excellence</span>
+    <span class="marquee-item">Premium Rwandan Coffee</span>
+    <span class="marquee-item">Handwoven Agaseke Baskets</span>
+    <span class="marquee-item">Akabanga Chili Oil</span>
+    <span class="marquee-item">Organic Rwanda Tea</span>
+    <span class="marquee-item">Contemporary Fashion</span>
+    <span class="marquee-item">Natural Beauty Products</span>
+    <span class="marquee-item">Imigongo Art</span>
+    <span class="marquee-item">Passion Fruit Juice</span>
+    <span class="marquee-item">Handmade Jewelry</span>
+    <span class="marquee-item">Agricultural Excellence</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories fade-up" id="categories">
+  <div class="section-header">
+    <div class="section-tag">Browse by Category</div>
+    <h2 class="section-title">What are you looking <em>for?</em></h2>
+    <p class="section-sub">From specialty coffee to handcrafted baskets — Rwanda's finest products, all in one place.</p>
+  </div>
+  <div class="cat-grid">
+    <a class="cat-card active" href="#" onclick="filterByCategory('All'); return false;">
+      <div class="cat-icon">🛍️</div><div class="cat-name">All Products</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Coffee'); return false;">
+      <div class="cat-icon">☕</div><div class="cat-name">Coffee</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Tea'); return false;">
+      <div class="cat-icon">🍵</div><div class="cat-name">Tea</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Handcrafts'); return false;">
+      <div class="cat-icon">🧺</div><div class="cat-name">Handcrafts</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Clothes'); return false;">
+      <div class="cat-icon">👗</div><div class="cat-name">Fashion</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Agriculture'); return false;">
+      <div class="cat-icon">🌾</div><div class="cat-name">Agriculture</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Beauty'); return false;">
+      <div class="cat-icon">🌸</div><div class="cat-name">Beauty</div>
+    </a>
+    <a class="cat-card" href="#" onclick="filterByCategory('Technology'); return false;">
+      <div class="cat-icon">💡</div><div class="cat-name">Technology</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products fade-up" id="products">
+  <div class="section-header">
+    <div class="section-tag">Our Products</div>
+    <h2 class="section-title">Discover <em>Premium</em> Rwandan Goods</h2>
+    <p class="section-sub">Every product is verified and proudly crafted in Rwanda by local artisans and businesses.</p>
+  </div>
+  <div class="products-filter">
+    <button class="filter-btn active" onclick="setFilter(this, 'All')">All</button>
+    <button class="filter-btn" onclick="setFilter(this, 'Coffee')">☕ Coffee</button>
+    <button class="filter-btn" onclick="setFilter(this, 'Tea')">🍵 Tea</button>
+    <button class="filter-btn" onclick="setFilter(this, 'Handcrafts')">🧺 Handcrafts</button>
+    <button class="filter-btn" onclick="setFilter(this, 'Clothes')">👗 Fashion</button>
+    <button class="filter-btn" onclick="setFilter(this, 'Agriculture')">🌾 Agriculture</button>
+    <button class="filter-btn" onclick="setFilter(this, 'Beauty')">🌸 Beauty</button>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Rendered by JS -->
+  </div>
+  <div class="view-all-wrap">
+    <a href="#" class="btn-view-all" onclick="loadMore(); return false;">View All Products →</a>
+  </div>
+</section>
+
+<!-- WHY RWANDA -->
+<section class="why-rwanda fade-up" id="why">
+  <div class="section-header">
+    <div class="section-tag" style="color: var(--gold-light);">Why Choose Us</div>
+    <h2 class="section-title">Why Choose <em>Made in Rwanda?</em></h2>
+    <p class="section-sub">Every purchase empowers local communities and celebrates Rwandan craftsmanship.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-icon">🤝</div>
+      <h3>Empower Local Artisans</h3>
+      <p>Every purchase directly supports Rwandan families, cooperatives, and small businesses — building prosperity at home.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">⭐</div>
+      <h3>Exceptional Quality</h3>
+      <p>Our products are rigorously verified. Only the finest Made in Rwanda goods earn a place on our platform.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🌿</div>
+      <h3>Sustainable & Ethical</h3>
+      <p>Rwanda leads Africa in sustainability. Our sellers uphold eco-friendly practices that protect our beautiful land.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🚀</div>
+      <h3>Boost Our Economy</h3>
+      <p>Shopping here channels investment into Rwanda's growing economy, creating jobs and a brighter future for all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE OF RWANDA GALLERY -->
+<section class="people-section fade-up" id="people">
+  <div class="section-header">
+    <div class="section-tag">The Heart Behind Every Product</div>
+    <h2 class="section-title">The <em>People</em> of Rwanda</h2>
+    <p class="section-sub">Real faces, real stories. Every product on this platform is made by talented, passionate Rwandan people like these.</p>
+  </div>
+  <div class="people-grid">
+    <div class="pg-item pg-1">
+      <img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=700&q=80" alt="Rwandan woman weaving a basket">
+      <div class="pg-label">🧺 Basket Weaver — Kigali</div>
+    </div>
+    <div class="pg-item pg-2">
+      <img src="https://images.unsplash.com/photo-1509099955921-f0b4ed0c175c?w=500&q=80" alt="Rwandan coffee farmer">
+      <div class="pg-label">☕ Coffee Farmer — Huye</div>
+    </div>
+    <div class="pg-item pg-3">
+      <img src="https://images.unsplash.com/photo-1504198266287-1659872e6590?w=600&q=80" alt="Rwandan artisan at work">
+      <div class="pg-label">🎨 Artisan — Eastern Province</div>
+    </div>
+    <div class="pg-item pg-4">
+      <img src="https://images.unsplash.com/photo-1567699379810-87f1b04e4f84?w=500&q=80" alt="Rwandan tea picker">
+      <div class="pg-label">🍵 Tea Picker — Kivu</div>
+    </div>
+    <div class="pg-item pg-5">
+      <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?w=600&q=80" alt="Rwandan market sellers">
+      <div class="pg-label">🛍️ Market Sellers — Musanze</div>
+    </div>
+  </div>
+
+  <!-- Artisan Story Cards -->
+  <div class="artisan-stories">
+    <div style="display:flex; gap:18px; align-items:flex-start; background:white; border-radius:20px; padding:24px; border:1px solid var(--border);">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--green-pale);flex-shrink:0" alt="Mukamana">
+      <div>
+        <div style="font-weight:700;color:var(--dark);font-size:0.95rem;margin-bottom:2px">Mukamana Claudine</div>
+        <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:8px">🧺 Master Basket Weaver · Kigali</div>
+        <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.65">"I have been weaving agaseke for 20 years. Each basket is my heart — a piece of Rwanda I share with the world."</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:18px; align-items:flex-start; background:white; border-radius:20px; padding:24px; border:1px solid var(--border);">
+      <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=80&h=80&fit=crop&crop=face" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--green-pale);flex-shrink:0" alt="Jean Paul">
+      <div>
+        <div style="font-weight:700;color:var(--dark);font-size:0.95rem;margin-bottom:2px">Jean Paul Nkurunziza</div>
+        <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:8px">☕ Coffee Farmer · Nyungwe</div>
+        <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.65">"Our coffee grows in volcanic soil under the shade of ancient trees. Every cup carries the soul of our mountain."</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:18px; align-items:flex-start; background:white; border-radius:20px; padding:24px; border:1px solid var(--border);">
+      <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=80&h=80&fit=crop&crop=face" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--green-pale);flex-shrink:0" alt="Aline">
+      <div>
+        <div style="font-weight:700;color:var(--dark);font-size:0.95rem;margin-bottom:2px">Uwimana Aline</div>
+        <div style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:8px">🌸 Natural Beauty Creator · Musanze</div>
+        <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.65">"I use plants from our forests to create beauty products that nourish and heal. Rwanda's nature is our laboratory."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED SELLERS -->
+<section class="sellers fade-up" id="sellers">
+  <div class="section-header">
+    <div class="section-tag">Featured Sellers</div>
+    <h2 class="section-title">Meet Our <em>Artisans</em></h2>
+    <p class="section-sub">Verified Rwandan sellers bringing world-class products to your doorstep.</p>
+  </div>
+  <div class="sellers-grid">
+    <div class="seller-card">
+      <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=120&h=120&fit=crop&crop=face" class="seller-avatar" alt="Seller">
+      <div class="seller-verified">✓ Verified Seller</div>
+      <div class="seller-name">Amahoro Coffee Co.</div>
+      <div class="seller-location">📍 Huye, Southern Province</div>
+      <div class="seller-products-count">Selling <strong>24 products</strong> · ⭐ 4.9 (386 reviews)</div>
+      <div class="seller-tags">
+        <span class="seller-tag">☕ Specialty Coffee</span>
+        <span class="seller-tag">🌿 Organic</span>
+        <span class="seller-tag">🏆 Award Winning</span>
+      </div>
+    </div>
+    <div class="seller-card">
+      <img src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=120&h=120&fit=crop&crop=face" class="seller-avatar" alt="Seller">
+      <div class="seller-verified">✓ Verified Seller</div>
+      <div class="seller-name">Gasabo Crafts Collective</div>
+      <div class="seller-location">📍 Kigali, Gasabo District</div>
+      <div class="seller-products-count">Selling <strong>61 products</strong> · ⭐ 4.8 (512 reviews)</div>
+      <div class="seller-tags">
+        <span class="seller-tag">🧺 Agaseke</span>
+        <span class="seller-tag">🎨 Imigongo</span>
+        <span class="seller-tag">💍 Jewelry</span>
+      </div>
+    </div>
+    <div class="seller-card">
+      <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=120&h=120&fit=crop&crop=face" class="seller-avatar" alt="Seller">
+      <div class="seller-verified">✓ Verified Seller</div>
+      <div class="seller-name">Inzovu Natural Beauty</div>
+      <div class="seller-location">📍 Musanze, Northern Province</div>
+      <div class="seller-products-count">Selling <strong>18 products</strong> · ⭐ 4.7 (204 reviews)</div>
+      <div class="seller-tags">
+        <span class="seller-tag">🌸 Natural</span>
+        <span class="seller-tag">🧴 Skincare</span>
+        <span class="seller-tag">🌱 Vegan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials fade-up" id="reviews">
+  <div class="section-header">
+    <div class="section-tag">Customer Love</div>
+    <h2 class="section-title">What Our <em>Buyers</em> Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">The Rwandan coffee is absolutely extraordinary — rich, smooth and full of character. It arrived beautifully packaged. I will be ordering every month from now on!</p>
+      <div class="testimonial-author">
+        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?w=80&h=80&fit=crop&crop=face" class="author-avatar" alt="">
+        <div><div class="author-name">Sophie Laurent</div><div class="author-country">🇫🇷 Paris, France</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">My agaseke basket became the centrepiece of my living room. The craftsmanship is exceptional and knowing it supports a local artisan makes it even more special.</p>
+      <div class="testimonial-author">
+        <img src="https://images.unsplash.com/photo-1614023342667-6f060e9d1e04?w=80&h=80&fit=crop&crop=face" class="author-avatar" alt="">
+        <div><div class="author-name">James Okonkwo</div><div class="author-country">🇳🇬 Lagos, Nigeria</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">Akabanga chili oil changed my cooking forever. Shipped to the US faster than expected and the packaging is gorgeous. Rwanda produces world-class products!</p>
+      <div class="testimonial-author">
+        <img src="https://images.unsplash.com/photo-1499996860823-5214fcc65f8f?w=80&h=80&fit=crop&crop=face" class="author-avatar" alt="">
+        <div><div class="author-name">Maria Chen</div><div class="author-country">🇺🇸 New York, USA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT BANNER -->
+<section class="about-banner fade-up" id="about">
+  <div class="about-content">
+    <div class="section-tag">Our Story</div>
+    <h2>Rwanda's <em>Finest,</em> Delivered to the World</h2>
+    <p>Made in Rwanda Market was created to connect the world with the extraordinary talent, craftsmanship, and entrepreneurial spirit of Rwanda's people. From the misty slopes of Volcanoes National Park to the hills of the Eastern Province, Rwanda produces goods that rival the best in the world.</p>
+    <div class="about-flags">
+      <div class="about-flag-item"><div class="flag-dot b"></div> Integrity</div>
+      <div class="about-flag-item"><div class="flag-dot y"></div> Excellence</div>
+      <div class="about-flag-item"><div class="flag-dot g"></div> Community</div>
+    </div>
+    <a href="#" class="btn-hero-primary" style="font-size: 0.9rem; padding: 14px 28px;">Discover Our Mission</a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter fade-up" id="contact">
+  <div class="section-tag" style="color: var(--gold-light);">Stay Connected</div>
+  <h2>Get the Latest from Rwanda's Market</h2>
+  <p>New products, seller spotlights, and exclusive offers — straight to your inbox.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address…" id="emailInput">
+    <button onclick="subscribeNewsletter()">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-wrap">
+        <div class="logo-box">🌿</div>
+        <div class="brand-name">Made in Rwanda Market</div>
+      </div>
+      <p>Your premier destination for authentic, high-quality products crafted by Rwanda's talented artisans and businesses. Shop with pride, shop with purpose.</p>
+      <div class="social-links">
+        <a class="social-link" href="#" title="Facebook">𝐟</a>
+        <a class="social-link" href="#" title="Instagram">📷</a>
+        <a class="social-link" href="#" title="Twitter">𝕏</a>
+        <a class="social-link" href="#" title="YouTube">▶</a>
+        <a class="social-link" href="#" title="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Coffee & Tea</a></li>
+        <li><a href="#">Handcrafts</a></li>
+        <li><a href="#">Fashion</a></li>
+        <li><a href="#">Agriculture</a></li>
+        <li><a href="#">Beauty</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Sellers</h4>
+      <ul>
+        <li><a href="#">Become a Seller</a></li>
+        <li><a href="#">Seller Dashboard</a></li>
+        <li><a href="#">Seller Guidelines</a></li>
+        <li><a href="#">Verification Process</a></li>
+        <li><a href="#">Seller Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="made">
+      <span>🇷🇼</span>
+      <span>© 2026 Made in Rwanda Market. Proudly Rwandan — <em style="color: var(--gold)">Twubake Hamwe</em></span>
+    </div>
+    <div class="payment-icons">
+      <div class="payment-icon">MTN MoMo</div>
+      <div class="payment-icon">Airtel Money</div>
+      <div class="payment-icon">VISA</div>
+      <div class="payment-icon">Mastercard</div>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" onclick="handleModalClick(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">
+      <div class="m-icon">🌿</div>
+      <h2 id="modalTitle">Welcome Back</h2>
+      <p class="modal-sub" id="modalSub">Log in to your Made in Rwanda Market account</p>
+    </div>
+    <div class="role-toggle" id="roleToggle">
+      <button class="role-btn active" onclick="setRole(this, 'buyer')">🛍️ Buyer</button>
+      <button class="role-btn" onclick="setRole(this, 'seller')">🏪 Seller</button>
+    </div>
+    <div id="authForm">
+      <!-- Filled by JS -->
+    </div>
+    <p class="modal-switch" id="modalSwitch">
+      Don't have an account? <a onclick="openModal('register')">Sign up free</a>
+    </p>
+  </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal" onclick="handleDetailModalClick(event)">
+  <div class="modal detail-modal">
+    <button class="modal-close" onclick="closeDetailModal()" style="z-index:10; top:12px; right:12px;">✕</button>
+    <div class="detail-grid" id="detailContent">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="empty-cart">
+      <div class="icon">🛒</div>
+      <p>Your cart is empty</p>
+      <p style="font-size:0.82rem; margin-top: 6px; color: var(--text-muted)">Discover amazing Made in Rwanda products above!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">RWF 0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="t-icon" id="toastIcon">✅</span>
+  <span id="toastMsg">Done!</span>
+</div>
+
+<script>
+// ─── DATA ───
+const allProducts = [
+  { id: 1, name: "Rwandan Specialty Coffee - Nyungwe Blend", category: "Coffee", price: 12500, original: 15000, seller: "Amahoro Coffee Co.", rating: 4.9, reviews: 312, badge: "Bestseller", badgeClass: "gold", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80", desc: "A perfectly balanced specialty coffee from the highlands of Nyungwe, with notes of dark chocolate, citrus, and floral aromas. Single-origin, washed process." },
+  { id: 2, name: "Agaseke Handwoven Basket – Traditional", category: "Handcrafts", price: 25000, original: null, seller: "Gasabo Crafts", rating: 4.8, reviews: 189, badge: "Made in Rwanda", badgeClass: "", img: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=500&q=80", desc: "Beautifully crafted by skilled Rwandan women using traditional weaving techniques. Each basket is unique and tells a story of Rwandan culture and heritage." },
+  { id: 3, name: "Akabanga Chili Oil – Original 100ml", category: "Agriculture", price: 8500, original: 10000, seller: "Sina Gerard Ltd", rating: 4.9, reviews: 876, badge: "Iconic", badgeClass: "terracotta", img: "https://images.unsplash.com/photo-1527525443983-6e60c75fff46?w=500&q=80", desc: "Rwanda's legendary super-hot chili oil. A single drop transforms any dish. Made from the finest Rwandan scotch bonnet peppers by master producer Sina Gerard." },
+  { id: 4, name: "Organic Rwanda Sorwathe Tea – 100g", category: "Tea", price: 6000, original: null, seller: "Sorwathe Tea Estate", rating: 4.7, reviews: 234, badge: "Organic", badgeClass: "", img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?w=500&q=80", desc: "Premium FBOP black tea from the Sorwathe estate on Lake Kivu's shores. Bright, rich and smooth — Rwanda's finest tea for the discerning palate." },
+  { id: 5, name: "Contemporary Kanga Wrap Dress", category: "Clothes", price: 45000, original: 55000, seller: "Kigali Couture Studio", rating: 4.6, reviews: 98, badge: "New Arrival", badgeClass: "gold", img: "https://images.unsplash.com/photo-1494578379344-d6c710782a3d?w=500&q=80", desc: "A stunning contemporary fashion piece blending Rwandan geometric patterns with modern silhouettes. Handmade in Kigali using locally-sourced Ankara fabric." },
+  { id: 6, name: "Rwandan Raw Forest Honey – 500g", category: "Agriculture", price: 9500, original: null, seller: "Nyungwe Honey Farm", rating: 4.9, reviews: 421, badge: "Pure & Natural", badgeClass: "", img: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=500&q=80", desc: "Unfiltered, raw forest honey from the bees of Nyungwe National Park. Exceptionally rich flavor with natural antioxidants and enzymes preserved." },
+  { id: 7, name: "Imigongo Art Panel – Geometric Black & White", category: "Handcrafts", price: 35000, original: 42000, seller: "Eastern Province Arts", rating: 4.8, reviews: 67, badge: "Authentic", badgeClass: "terracotta", img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&q=80", desc: "Traditional Rwandan imigongo art made from cow dung, clay, and natural pigments. Each geometric panel is a unique, hand-crafted masterpiece over 400 years old in tradition." },
+  { id: 8, name: "Inzovu Avocado Body Butter – 200ml", category: "Beauty", price: 14000, original: null, seller: "Inzovu Natural Beauty", rating: 4.7, reviews: 156, badge: "Vegan", badgeClass: "", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&q=80", desc: "Ultra-nourishing body butter made from cold-pressed Rwandan avocado oil and shea butter. 100% natural, no chemicals. Suitable for all skin types." },
+];
+
+let cart = [];
+let currentFilter = 'All';
+let currentLang = 'en';
+let currentRole = 'buyer';
+
+const translations = {
+  en: { heroTitle: 'Proudly <em>Made in Rwanda</em><br>— Quality You Can Trust', heroPara: "Support local artisans and discover premium Rwandan coffee, tea, honey, handwoven baskets, contemporary fashion, natural beauty products, and more — all 100% Made in Rwanda." },
+  fr: { heroTitle: 'Fièrement <em>Fabriqué au Rwanda</em><br>— Qualité Garantie', heroPara: "Soutenez les artisans locaux et découvrez le café, le thé, le miel, les paniers tissés, la mode contemporaine et les produits de beauté naturels du Rwanda — 100% Fabriqué au Rwanda." },
+  rw: { heroTitle: 'Bikozwe mu <em>Rwanda</em> — Igisobanuro cy\'Ubukire', heroPara: "Shyigikira inyangamugayo zacu no kugura ikawa, icyayi, ubuki, ibigori bikozwe n'intoki — byose bituruka mu Rwanda." },
+};
+
+// ─── RENDER PRODUCTS ───
+function renderProducts(filter = 'All', search = '') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = allProducts.filter(p => {
+    const catMatch = filter === 'All' || p.category === filter;
+    const searchMatch = !search || p.name.toLowerCase().includes(search.toLowerCase()) || p.category.toLowerCase().includes(search.toLowerCase());
+    return catMatch && searchMatch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-muted);">
+      <div style="font-size: 3rem; margin-bottom: 12px;">🔍</div>
+      <h3>No products found</h3>
+      <p style="margin-top: 8px; font-size: 0.9rem;">Try a different search or category.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card fade-up" onclick="openDetail(${p.id})">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<div class="product-badge ${p.badgeClass}">${p.badge}</div>` : ''}
+        <button class="product-wishlist" onclick="event.stopPropagation(); toggleWishlist(${p.id}, this)" title="Wishlist">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-seller">By <span>${p.seller}</span></div>
+        <div class="product-stars">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))}</span>
+          <span class="review-count">(${p.reviews})</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="amount">RWF ${p.price.toLocaleString()}</span>
+            ${p.original ? `<span class="original">RWF ${p.original.toLocaleString()}</span>` : ''}
+          </div>
+          <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${p.id})" title="Add to Cart">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Trigger animations
+  setTimeout(() => {
+    document.querySelectorAll('.product-card.fade-up').forEach(el => el.classList.add('visible'));
+  }, 50);
+}
+
+function setFilter(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = cat;
+  renderProducts(cat, document.getElementById('mainSearch').value);
+}
+
+function filterByCategory(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.includes(cat) || cat === 'All' && b.textContent === 'All');
+  });
+  renderProducts(cat);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+function handleSearch(val) {
+  renderProducts(currentFilter, val);
+}
+
+function loadMore() {
+  showToast('🛍️', 'All products are displayed!');
+}
+
+// ─── CART ───
+function addToCart(id) {
+  const p = allProducts.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty++; } else { cart.push({ ...p, qty: 1 }); }
+  updateCartCount();
+  renderCart();
+  showToast('✅', `${p.name.substring(0, 30)}… added to cart!`);
+}
+
+function updateCartCount() {
+  const count = cart.reduce((acc, x) => acc + x.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function renderCart() {
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="empty-cart"><div class="icon">🛒</div><p>Your cart is empty</p></div>`;
+    footerEl.style.display = 'none';
+    return;
+  }
+  footerEl.style.display = 'block';
+  const total = cart.reduce((acc, x) => acc + x.price * x.qty, 0);
+  itemsEl.innerHTML = cart.map(x => `
+    <div class="cart-item">
+      <img src="${x.img}" class="cart-item-img" alt="">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${x.name.substring(0, 40)}…</div>
+        <div class="cart-item-price">RWF ${x.price.toLocaleString()} × ${x.qty}</div>
+        <div class="cart-item-remove" onclick="removeFromCart(${x.id})">🗑 Remove</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('cartTotal').textContent = `RWF ${total.toLocaleString()}`;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartCount();
+  renderCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  showToast('🎉', 'Proceeding to secure checkout…');
+  setTimeout(() => { openModal('login'); }, 1000);
+}
+
+// ─── WISHLIST ───
+function toggleWishlist(id, btn) {
+  btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  showToast('❤️', 'Wishlist updated!');
+}
+
+// ─── PRODUCT DETAIL ───
+function openDetail(id) {
+  const p = allProducts.find(x => x.id === id);
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-img-side">
+      <img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;min-height:400px">
+      ${p.badge ? `<div class="product-badge ${p.badgeClass}" style="position:absolute;top:16px;left:16px">${p.badge}</div>` : ''}
+    </div>
+    <div class="detail-info-side">
+      <div class="detail-cat">${p.category}</div>
+      <div class="detail-name">${p.name}</div>
+      <div class="product-stars" style="margin-bottom:12px">
+        <span class="stars" style="font-size:1rem">${'★'.repeat(Math.floor(p.rating))}</span>
+        <span class="review-count">${p.rating} (${p.reviews} reviews)</span>
+      </div>
+      <div class="detail-price">RWF ${p.price.toLocaleString()}</div>
+      <div class="detail-desc">${p.desc}</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:16px">🏪 Sold by <strong style="color:var(--green)">${p.seller}</strong></div>
+      <div class="qty-picker">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <div class="qty-val" id="detailQty">1</div>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+        <span style="font-size:0.82rem;color:var(--text-muted)">In stock</span>
+      </div>
+      <button class="btn-add-full" onclick="addToCartFromDetail(${id})">🛒 Add to Cart</button>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button onclick="toggleWishlistDetail()" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:none;cursor:pointer;font-weight:600;font-size:0.9rem;transition:all 0.2s" id="wishDetailBtn" onmouseover="this.style.borderColor='var(--terracotta)'" onmouseout="this.style.borderColor='var(--border)'">🤍 Wishlist</button>
+        <button onclick="shareProduct(${id})" style="flex:1;padding:12px;border:1.5px solid var(--border);border-radius:12px;background:none;cursor:pointer;font-weight:600;font-size:0.9rem;transition:all 0.2s" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">🔗 Share</button>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:var(--green-pale);border-radius:12px;font-size:0.82rem;color:var(--green)">
+        🚚 Fast shipping available · 🔒 Secure payment · 🇷🇼 100% Made in Rwanda
+      </div>
+    </div>
+  `;
+  document.getElementById('detailModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+let detailQty = 1;
+function changeQty(delta) {
+  detailQty = Math.max(1, detailQty + delta);
+  document.getElementById('detailQty').textContent = detailQty;
+}
+function addToCartFromDetail(id) {
+  for (let i = 0; i < detailQty; i++) addToCart(id);
+  closeDetailModal();
+}
+function toggleWishlistDetail() {
+  const btn = document.getElementById('wishDetailBtn');
+  btn.textContent = btn.textContent.includes('🤍') ? '❤️ Wishlisted' : '🤍 Wishlist';
+  showToast('❤️', 'Added to wishlist!');
+}
+function shareProduct(id) {
+  navigator.clipboard?.writeText(window.location.href + '#product-' + id);
+  showToast('🔗', 'Product link copied!');
+}
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('open');
+  document.body.style.overflow = '';
+  detailQty = 1;
+}
+function handleDetailModalClick(e) { if (e.target === e.currentTarget) closeDetailModal(); }
+
+// ─── AUTH MODAL ───
+function openModal(type) {
+  const modal = document.getElementById('authModal');
+  const title = document.getElementById('modalTitle');
+  const sub = document.getElementById('modalSub');
+  const sw = document.getElementById('modalSwitch');
+  const toggle = document.getElementById('roleToggle');
+
+  if (type === 'login') {
+    title.textContent = 'Welcome Back';
+    sub.textContent = 'Log in to your Made in Rwanda Market account';
+    sw.innerHTML = "Don't have an account? <a onclick=\"openModal('register')\">Sign up free</a>";
+    toggle.style.display = 'none';
+    document.getElementById('authForm').innerHTML = `
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <div style="text-align:right; margin-bottom: 16px;"><a href="#" style="font-size:0.82rem; color:var(--green)">Forgot password?</a></div>
+      <button class="btn-auth" onclick="handleAuth('login')">Log In to My Account</button>
+    `;
+  } else {
+    title.textContent = 'Create Account';
+    sub.textContent = 'Join thousands of buyers and sellers on Made in Rwanda Market';
+    sw.innerHTML = "Already have an account? <a onclick=\"openModal('login')\">Log in</a>";
+    toggle.style.display = 'flex';
+    renderRegisterForm();
+  }
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function renderRegisterForm() {
+  const sellerExtra = currentRole === 'seller' ? `
+    <div class="form-group"><label>Business / Shop Name</label><input type="text" placeholder="e.g. Kigali Crafts Co."></div>
+    <div class="form-group"><label>Product Category</label>
+      <select><option>Coffee & Tea</option><option>Handcrafts</option><option>Fashion</option><option>Agriculture</option><option>Beauty</option><option>Technology</option></select>
+    </div>
+    <div class="form-group"><label>Province / District</label><input type="text" placeholder="e.g. Kigali, Gasabo"></div>
+  ` : '';
+  document.getElementById('authForm').innerHTML = `
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+    <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+    <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+250 7XX XXX XXX"></div>
+    ${sellerExtra}
+    <div class="form-group"><label>Password</label><input type="password" placeholder="Create a strong password"></div>
+    <button class="btn-auth" onclick="handleAuth('register')">Create My Account →</button>
+  `;
+}
+
+function setRole(btn, role) {
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentRole = role;
+  renderRegisterForm();
+}
+
+function closeModal() {
+  document.getElementById('authModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleModalClick(e) { if (e.target === e.currentTarget) closeModal(); }
+
+function handleAuth(type) {
+  closeModal();
+  showToast('✅', type === 'login' ? 'Welcome back to Made in Rwanda Market!' : 'Account created! Welcome to the community 🇷🇼');
+}
+
+// ─── TOAST ───
+let toastTimer;
+function showToast(icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastIcon').textContent = icon;
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ─── NEWSLETTER ───
+function subscribeNewsletter() {
+  const val = document.getElementById('emailInput').value;
+  if (!val || !val.includes('@')) { showToast('⚠️', 'Please enter a valid email address.'); return; }
+  showToast('🎉', 'Subscribed! Welcome to the Made in Rwanda family!');
+  document.getElementById('emailInput').value = '';
+}
+
+// ─── LANGUAGE ───
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-options button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const t = translations[lang];
+  document.getElementById('heroTitle').innerHTML = t.heroTitle;
+  document.getElementById('heroSubtitle').textContent = t.heroPara;
+}
+
+// ─── SCROLL ANIMATIONS ───
+function checkVisibility() {
+  document.querySelectorAll('.fade-up').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 80) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', checkVisibility);
+
+// ─── MOBILE MENU ───
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (!links) return;
+  if (links.style.display === 'flex') {
+    links.style.cssText = '';
+  } else {
+    links.style.cssText = 'display:flex; flex-direction:column; position:fixed; top:70px; left:0; right:0; background:white; padding:20px; gap:20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index:999;';
+  }
+}
+
+// ─── KEYBOARD ESC ───
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeDetailModal(); }
+});
+
+// ─── INIT ───
+renderProducts();
+checkVisibility();
+</script>
+</body>
+</html>
